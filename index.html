@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Winter Family Trip</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#1f2328; --muted:#6b7078; --line:#e6e2d9;
+  --sea:#0e7c86; --sea-soft:#e3f3f4; --sun:#d9822b; --sun-soft:#fbefe1;
+  --warn:#b4472f; --warn-soft:#fbe9e5; --ok:#3d8b5a; --ok-soft:#e5f3ea;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15181b; --card:#1e2226; --ink:#e8e6e1; --muted:#9aa0a6; --line:#2e3338;
+    --sea:#4fc1c9; --sea-soft:#183236; --sun:#f0a35a; --sun-soft:#3a2a1a;
+    --warn:#f08a72; --warn-soft:#3a201b; --ok:#6cc08b; --ok-soft:#1c3324;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15181b; --card:#1e2226; --ink:#e8e6e1; --muted:#9aa0a6; --line:#2e3338;
+  --sea:#4fc1c9; --sea-soft:#183236; --sun:#f0a35a; --sun-soft:#3a2a1a;
+  --warn:#f08a72; --warn-soft:#3a201b; --ok:#6cc08b; --ok-soft:#1c3324;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.e{display:block;color:var(--muted);font-size:.86em;line-height:1.35}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 48px}
+header{padding:28px 0 12px}
+.eyebrow{color:var(--sea);font-weight:700;font-size:13px;letter-spacing:.04em}
+h1{margin:4px 0 6px;font-size:26px;line-height:1.25}
+h1 .e{font-size:16px;font-weight:600;margin-top:2px}
+.sub{font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:13px;line-height:1.2;text-align:center}
+nav a .e{font-size:11px}
+section{margin-top:28px}
+h2{font-size:19px;margin:0 0 12px}
+h2 .e{font-size:13px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi .n{font-size:22px;font-weight:700}
+.kpi .l{font-size:13px}
+.ov{width:100%;border-collapse:collapse}
+.ov td{padding:10px 6px;border-top:1px solid var(--line);vertical-align:top}
+.ov tr:first-child td{border-top:none}
+.ov .d{white-space:nowrap;font-weight:600;width:92px}
+.ov .s{font-size:13px;white-space:nowrap;text-align:right}
+.ov tr.hl td{background:var(--sea-soft)}
+.ov tr.hl td:first-child{border-radius:8px 0 0 8px} .ov tr.hl td:last-child{border-radius:0 8px 8px 0}
+.day{margin-bottom:14px}
+.dayhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.dayhead .t{font-size:17px;font-weight:700}
+.dayhead .date{color:var(--sea);font-weight:700;font-size:14px}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:12px;padding:3px 10px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:50px 1fr auto;gap:10px;padding:8px 0;border-top:1px dashed var(--line);align-items:start}
+.tl li:first-child{border-top:none}
+.tl .tm{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+.tl li.dinner{background:var(--sun-soft);border-radius:10px;padding:10px;border-top:none;margin:6px 0}
+.tl li.dinner .tm{color:var(--sun)}
+.tl li.added{background:var(--ok-soft);border-radius:10px;padding:10px;border-top:none;margin:6px 0}
+.tl li.added .tm{color:var(--ok)}
+.tl li.replaced{opacity:.5}
+.tl li.replaced .main{text-decoration:line-through}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--sun);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.tag.g{background:var(--ok)}
+.map{font-size:13px;text-decoration:none;white-space:nowrap}
+.x{border:none;background:none;color:var(--muted);font-size:16px;cursor:pointer;padding:0 4px}
+.note{margin-top:10px;font-size:13px;background:var(--warn-soft);border-radius:10px;padding:8px 10px}
+.note b{color:var(--warn)}
+.opts{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.opts .h{font-size:13px;font-weight:700;margin-bottom:8px}
+.opts .h .e{display:inline;margin-left:4px;font-weight:600}
+.optgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.opt{border:1px dashed var(--line);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:flex-start;background:var(--bg)}
+.opt.on{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+.opt .body{flex:1;font-size:14px}
+.opt .meta{font-size:12px;color:var(--muted);margin-bottom:2px}
+.opt .meta .kind{font-weight:700;color:var(--sun)}
+.opt .meta .kind.s{color:var(--sea)}
+.opt button.add{flex:none;border:1px solid var(--ok);background:var(--card);color:var(--ok);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2}
+.opt.on button.add{background:var(--ok);color:#fff}
+.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.dn .when{color:var(--sun);font-weight:700;font-size:13px}
+.dn .name{font-weight:700;margin:2px 0 4px}
+.dn .why{font-size:13px}
+.dn .chg{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--ok);border-radius:6px;padding:1px 7px;margin-left:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lbl{font-size:13px;color:var(--muted)}
+.big{font-weight:700}
+.check{list-style:none;padding:0;margin:0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.check li:first-child{border-top:none}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--ok);flex:none}
+.check li.done label{opacity:.55;text-decoration:line-through}
+.pack{margin:0;padding-left:18px} .pack li{margin:6px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13px}
+.bar button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
+footer{margin-top:32px;color:var(--muted);font-size:12px;text-align:center}
+@media (max-width:640px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .dgrid,.two,.optgrid{grid-template-columns:1fr}
+  .ov .s{display:none}
+  h1{font-size:22px}
+}
+@page{size:A4;margin:12mm 11mm}
+@media print{
+  :root{--bg:#fff;--card:#fff}
+  body{font-size:11.5px;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0}
+  nav,.opts,.bar,.x,.hint,footer .e2{display:none !important}
+  header{padding:0 0 6px} h1{font-size:20px} section{margin-top:14px}
+  h2{font-size:15px;margin-bottom:6px;break-after:avoid;break-inside:avoid}
+  .card{padding:10px 12px;border-radius:10px;break-inside:auto}
+  .kpis .card,.dn,.two .card{break-inside:avoid}
+  .kpi .n{font-size:17px}
+  .ov td{padding:5px 6px} .ov tr{break-inside:avoid}
+  .day{margin-bottom:8px;break-inside:avoid} .dayhead{break-after:avoid;margin-bottom:4px}
+  .tl li{padding:4px 0;break-inside:avoid;grid-template-columns:42px 1fr auto}
+  .tl li.dinner,.tl li.added{padding:6px 8px;margin:3px 0}
+  .note{break-inside:avoid;padding:6px 8px}
+  .check li{padding:4px 0;break-inside:avoid}
+  .check input{width:13px;height:13px;margin-top:2px}
+  .map{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">2026.12.18 – 2027.01.05</div>
+  <h1>겨울 가족여행 · 김포 + 오키나와<span class="e">Winter Family Trip · Gimpo + Okinawa</span></h1>
+  <div class="sub">어른 6명 · 아이 2명 (3세·5세) · 오키나와 차량 2대<span class="e">6 adults · 2 kids (ages 3 &amp; 5) · 2 rental cars in Okinawa</span></div>
+  <div class="bar">
+    <span id="selcount">추천 옵션을 골라 일정에 넣을 수 있습니다 · Pick options to add them to the plan</span>
+    <button id="reset">추천 선택 초기화 · Reset picks</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#overview">전체 일정<span class="e">Overview</span></a>
+  <a href="#okinawa">오키나와 상세<span class="e">Okinawa</span></a>
+  <a href="#dinner">저녁 식사<span class="e">Dinners</span></a>
+  <a href="#info">항공·숙소<span class="e">Flights &amp; Stays</span></a>
+  <a href="#todo">준비<span class="e">To-do &amp; Packing</span></a>
+</nav>
+
+<section>
+  <div class="kpis">
+    <div class="card kpi"><div class="n">19일</div><div class="l">전체 여행<span class="e">19 days total</span></div></div>
+    <div class="card kpi"><div class="n">4박</div><div class="l">오키나와 12/24–28<span class="e">4 nights in Okinawa</span></div></div>
+    <div class="card kpi"><div class="n">16–20°C</div><div class="l">오키나와 · 바람 강함<span class="e">Okinawa · windy</span></div></div>
+    <div class="card kpi"><div class="n">17:45</div><div class="l">오키나와 일몰<span class="e">Sunset in Okinawa</span></div></div>
+  </div>
+</section>
+
+<section id="overview">
+  <h2>전체 일정<span class="e">Full itinerary</span></h2>
+  <div class="card"><table class="ov" id="ov"><tr class=""><td class="d">12/18–20</td><td>인천 도착 → 김포 가족 모임 · 일요일 교회<span class="e">Arrive ICN → family time in Gimpo · church on Sunday</span></td><td class="s">김포<span class="e">Gimpo</span></td></tr><tr class=""><td class="d">12/21–22</td><td>눈썰매·스키 1박 2일 (아버지 준비)<span class="e">2-day snow trip, sledding & ski (arranged by Grandpa)</span></td><td class="s">스키장<span class="e">Ski resort</span></td></tr><tr class=""><td class="d">12/23</td><td>웅진플레이도시 워터파크 (17:30 퇴장) → 짐 싸기<span class="e">Woongjin Playdoci water park (leave 17:30) → pack</span></td><td class="s">김포<span class="e">Gimpo</span></td></tr><tr class="hl"><td class="d">12/24</td><td>오키나와 도착 → 북부 별장<span class="e">Arrive Okinawa → villa up north</span></td><td class="s">나키진 별장<span class="e">Nakijin villa</span></td></tr><tr class="hl"><td class="d">12/25</td><td>츄라우미 수족관 → 고우리섬<span class="e">Churaumi Aquarium → Kouri Island</span></td><td class="s">나키진 별장<span class="e">Nakijin villa</span></td></tr><tr class="hl"><td class="d">12/26</td><td>아메리칸 빌리지 → 나하 · 국제거리<span class="e">American Village → Naha · Kokusai-dori</span></td><td class="s">나하<span class="e">Naha</span></td></tr><tr class="hl"><td class="d">12/27</td><td>시장 → DMM 수족관·아울렛 → 세나가섬 일몰<span class="e">Market → DMM Aquarium & outlet → Senagajima sunset</span></td><td class="s">나하<span class="e">Naha</span></td></tr><tr class="hl"><td class="d">12/28</td><td>오키나와 출발 → 인천 13:55<span class="e">Fly out → ICN 13:55</span></td><td class="s">김포<span class="e">Gimpo</span></td></tr><tr class=""><td class="d">12/29–30</td><td>휴식 · 찜질방 · 아울렛<span class="e">Rest · jjimjilbang spa · outlet shopping</span></td><td class="s">김포<span class="e">Gimpo</span></td></tr><tr class=""><td class="d">12/31–1/2</td><td>정해진 일정<span class="e">Fixed plans</span></td><td class="s">장소 미정<span class="e">Venue TBC</span></td></tr><tr class=""><td class="d">1/3–4</td><td>휴식 · 짐 정리<span class="e">Rest · repack</span></td><td class="s">김포<span class="e">Gimpo</span></td></tr><tr class=""><td class="d">1/5</td><td>홍콩 귀국 (항공편 예약 필요)<span class="e">Fly back to Hong Kong (flight to be booked)</span></td><td class="s">—<span class="e">—</span></td></tr></table></div>
+</section>
+
+<section id="okinawa">
+  <h2>오키나와 상세 일정<span class="e">Okinawa day by day<span class="hint"> — tap “+ 추가 / Add” on an option to put it in the schedule</span></span></h2>
+  <div id="days"><div class="card day">
+      <div class="dayhead"><div class="t"><div class="date">12/24 (목 Thu)</div>도착 → 북부 별장<span class="e">Arrive → villa up north</span></div>
+      <span class="pill">🛏 나키진 별장<span class="e">Nakijin villa</span></span></div>
+      <ul class="tl"><li class=" "><span class="tm">14:25</span><span class="main">나하 공항 도착 (TW281)<span class="e">Land at Naha (TW281)</span></span><span></span></li><li class=" "><span class="tm">15:30</span><span class="main">렌터카 2대 인수<span class="e">Pick up 2 rental cars</span></span><span></span></li><li class=" "><span class="tm">15:45</span><span class="main">고속도로로 북쪽 이동 · 약 1시간 20분<span class="e">Expressway north · about 1h 20m</span></span><span></span></li><li class=" "><span class="tm">17:15</span><span class="main">나고에서 장보기 · 45분 (별장 주변 상점 없음)<span class="e">Grocery stop in Nago · 45 min (no shops near the villa)</span></span><span> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" title="Map">📍</a></span></li><li class=" "><span class="tm">18:30</span><span class="main">별장 도착<span class="e">Arrive at villa</span></span><span></span></li><li class="dinner "><span class="tm">19:00</span><span class="main"><span class="tag">저녁 Dinner</span>마트 반찬·초밥·치킨으로 간단히 · 아이들 일찍 취침<span class="e">Easy dinner from the supermarket deli (sushi, chicken) · kids to bed early</span></span><span></span></li></ul>
+      <div class="note"><b>!</b> 원래 계획은 16:30 도착이지만, 아이 동반 입국·렌터카 인수·장보기를 넣으면 18:30이 현실적입니다. 해가 진 뒤라 BBQ는 다음 날로 옮겼습니다.<span class="e">The original plan said 16:30, but with kids, car pick-up and groceries 18:30 is realistic. It will be dark, so the BBQ moves to the next day.</span></div>
+      <div class="opts"><div class="h">추천 옵션<span class="e">Options — add to the plan</span></div><div class="optgrid"><div class="opt "><div class="body"><div class="meta"><span class="kind ">저녁 교체 · Swap dinner</span> · 19:00 <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=A%26W%20%E5%90%8D%E8%AD%B7%E5%BA%97" title="Map">📍</a></div>A&W 나고점 — 오키나와 대표 버거·루트비어 체인, 장보기 동선 위<span class="e">A&W Nago — Okinawa's classic burger & root beer chain, on the grocery route</span></div><button class="add" data-id="o1">+ 추가<br>Add</button></div></div></div>
+    </div><div class="card day">
+      <div class="dayhead"><div class="t"><div class="date">12/25 (금 Fri)</div>츄라우미 수족관 → 고우리섬<span class="e">Churaumi Aquarium → Kouri Island</span></div>
+      <span class="pill">🛏 나키진 별장<span class="e">Nakijin villa</span></span></div>
+      <ul class="tl"><li class=" "><span class="tm">8:00</span><span class="main">별장 출발<span class="e">Leave the villa</span></span><span></span></li><li class=" "><span class="tm">8:30</span><span class="main">츄라우미 수족관 개장 입장 · 핵심만 2.5시간 (구로시오의 바다 · 돌고래 쇼)<span class="e">Churaumi Aquarium at opening · highlights in 2.5h (Kuroshio Sea tank · dolphin show)</span></span><span> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%96%E7%B8%84%E7%BE%8E%E3%82%89%E6%B5%B7%E6%B0%B4%E6%97%8F%E9%A4%A8" title="Map">📍</a></span></li><li class=" "><span class="tm">11:00</span><span class="main">점심: 근처 오키나와 소바<span class="e">Lunch: Okinawa soba nearby</span></span><span> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%B2%B8%E6%9C%AC%E9%A3%9F%E5%A0%82" title="Map">📍</a></span></li><li class=" "><span class="tm">12:30</span><span class="main">고우리섬 · 다리 드라이브 · 티누 해변 하트 바위<span class="e">Kouri Island · bridge drive · Tinu Beach heart rock</span></span><span> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%A4%E5%AE%87%E5%88%A9%E5%B3%B6" title="Map">📍</a></span></li><li class=" "><span class="tm">15:30</span><span class="main">별장 복귀 · 아이 낮잠 · 수영장<span class="e">Back to villa · kids' nap · pool</span></span><span></span></li><li class="dinner "><span class="tm">17:00</span><span class="main"><span class="tag">저녁 Dinner</span>별장 크리스마스 BBQ (해 지기 전 숯 준비)<span class="e">Christmas BBQ at the villa (light the grill before dark)</span></span><span></span></li></ul>
+      
+      <div class="opts"><div class="h">추천 옵션<span class="e">Options — add to the plan</span></div><div class="optgrid"><div class="opt "><div class="body"><div class="meta"><span class="kind s">관광 · Sight</span> · 11:00 <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%82%99%E7%80%AC%E3%81%AE%E3%83%95%E3%82%AF%E3%82%AE%E4%B8%A6%E6%9C%A8" title="Map">📍</a></div>비세 후쿠기 가로수길 산책 (수족관에서 차로 5분)<span class="e">Bise Fukugi Tree Road walk (5 min drive from the aquarium)</span></div><button class="add" data-id="o2">+ 추가<br>Add</button></div><div class="opt "><div class="body"><div class="meta"><span class="kind ">식사·간식 · Food</span> · 10:30 <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%8E%E3%82%89%E6%B5%B7%E6%B0%B4%E6%97%8F%E9%A4%A8%20%E3%82%AB%E3%83%95%E3%82%A7%20%E3%82%AA%E3%83%BC%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%96%E3%83%AB%E3%83%BC" title="Map">📍</a></div>수족관 안 카페 오션블루 — 대형 수조 옆에서 간식<span class="e">Cafe Ocean Blue inside the aquarium — snacks beside the big tank</span></div><button class="add" data-id="o3">+ 추가<br>Add</button></div><div class="opt "><div class="body"><div class="meta"><span class="kind s">관광 · Sight</span> · 14:00 <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%A4%E5%AE%87%E5%88%A9%E3%82%AA%E3%83%BC%E3%82%B7%E3%83%A3%E3%83%B3%E3%82%BF%E3%83%AF%E3%83%BC" title="Map">📍</a></div>고우리 오션타워 — 실내 전망, 바람 피하기 좋음<span class="e">Kouri Ocean Tower — indoor views, out of the wind</span></div><button class="add" data-id="o4">+ 추가<br>Add</button></div><div class="opt "><div class="body"><div class="meta"><span class="kind ">저녁 교체 · Swap dinner</span> · 17:30 <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89%E3%82%82%E3%81%A8%E3%81%B6%E7%89%A7%E5%A0%B4%20%E3%82%82%E3%81%A8%E3%81%B6%E5%BA%97" title="Map">📍</a></div>야키니쿠 모토부 목장 모토부점 — 모토부 와규, 5–10인 개별실 (예약 필수)<span class="e">Yakiniku Motobu Bokujo, Motobu — local wagyu, private rooms for 5–10 (booking required)</span></div><button class="add" data-id="o5">+ 추가<br>Add</button></div></div></div>
+    </div><div class="card day">
+      <div class="dayhead"><div class="t"><div class="date">12/26 (토 Sat)</div>아메리칸 빌리지 → 나하<span class="e">American Village → Naha</span></div>
+      <span class="pill">🛏 나하 As bld<span class="e">Naha As bld</span></span></div>
+      <ul class="tl"><li class=" "><span class="tm">10:00</span><span class="main">체크아웃 → 고속도로로 남쪽 이동 · 약 1시간 30분<span class="e">Check out → expressway south · about 1h 30m</span></span><span></span></li><li class=" "><span class="tm">11:30</span><span class="main">아메리칸 빌리지 점심·산책<span class="e">American Village · lunch & stroll</span></span><span> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E3%83%B3%E3%83%93%E3%83%AC%E3%83%83%E3%82%B8%20%E5%8C%97%E8%B0%B7" title="Map">📍</a></span></li><li class=" "><span class="tm">14:30</span><span class="main">나하로 출발<span class="e">Head to Naha</span></span><span></span></li><li class=" "><span class="tm">15:30</span><span class="main">As bld 체크인 (셀프·도어락)<span class="e">Check in at As bld (self check-in, door code)</span></span><span></span></li><li class="dinner "><span class="tm">17:00</span><span class="main"><span class="tag">저녁 Dinner</span>잭스 스테이크하우스 · 예약 불가 · 현금만 · 토요일이라 일찍<span class="e">Jack's Steak House · no bookings · cash only · go early (Saturday)</span></span><span> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B8%E3%83%A3%E3%83%83%E3%82%AD%E3%83%BC%E3%82%B9%E3%83%86%E3%83%BC%E3%82%AD%E3%83%8F%E3%82%A6%E3%82%B9%20%E9%82%A3%E8%A6%87" title="Map">📍</a></span></li><li class=" "><span class="tm">19:00</span><span class="main">국제거리 산책 → 숙소까지 도보 10–15분<span class="e">Stroll Kokusai-dori → 10–15 min walk back</span></span><span> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%9B%BD%E9%9A%9B%E9%80%9A%E3%82%8A" title="Map">📍</a></span></li></ul>
+      
+      <div class="opts"><div class="h">추천 옵션<span class="e">Options — add to the plan</span></div><div class="optgrid"><div class="opt "><div class="body"><div class="meta"><span class="kind ">식사·간식 · Food</span> · 13:30 <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%83%96%E3%83%AB%E3%83%BC%E3%82%B7%E3%83%BC%E3%83%AB%20%E5%8C%97%E8%B0%B7" title="Map">📍</a></div>블루씰 아이스크림 — 오키나와 대표 아이스크림<span class="e">Blue Seal Ice Cream — Okinawa's classic ice cream</span></div><button class="add" data-id="o6">+ 추가<br>Add</button></div><div class="opt "><div class="body"><div class="meta"><span class="kind ">저녁 교체 · Swap dinner</span> · 17:30 <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%82%82%E3%81%A8%E3%81%B6%E7%89%A7%E5%A0%B4%20%E5%9B%BD%E9%9A%9B%E9%80%9A%E3%82%8A%E5%BA%97" title="Map">📍</a></div>모토부 목장 국제거리점 — 현청 앞, 예약 가능, 숙소 도보권<span class="e">Motobu Bokujo Kokusai-dori (Kenchomae) — bookable, walking distance</span></div><button class="add" data-id="o7">+ 추가<br>Add</button></div></div></div>
+    </div><div class="card day">
+      <div class="dayhead"><div class="t"><div class="date">12/27 (일 Sun)</div>시장 → 남부 → 세나가섬 일몰<span class="e">Market → south → Senagajima sunset</span></div>
+      <span class="pill">🛏 나하 As bld<span class="e">Naha As bld</span></span></div>
+      <ul class="tl"><li class=" "><span class="tm">9:30</span><span class="main">국제거리 · 마키시 공설시장<span class="e">Kokusai-dori · Makishi Public Market</span></span><span> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E7%AC%AC%E4%B8%80%E7%89%A7%E5%BF%97%E5%85%AC%E8%A8%AD%E5%B8%82%E5%A0%B4" title="Map">📍</a></span></li><li class=" "><span class="tm">11:30</span><span class="main">점심: 시장 1층 해산물 구입 → 2층에서 조리<span class="e">Lunch: buy seafood on 1F → cooked for you on 2F</span></span><span></span></li><li class=" "><span class="tm">12:30</span><span class="main">남쪽 이동 · 25분<span class="e">Drive south · 25 min</span></span><span></span></li><li class=" "><span class="tm">13:00</span><span class="main">DMM 카리유시 수족관 (실내)<span class="e">DMM Kariyushi Aquarium (indoor)</span></span><span> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=DMM%E3%81%8B%E3%82%8A%E3%82%86%E3%81%97%E6%B0%B4%E6%97%8F%E9%A4%A8" title="Map">📍</a></span></li><li class=" "><span class="tm">15:00</span><span class="main">아시비나 아울렛 · 어른 쇼핑 / 조부모님·아이 휴식<span class="e">Ashibinaa Outlet · adults shop, grandparents rest with the kids</span></span><span> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%96%E7%B8%84%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%20%E3%81%82%E3%81%97%E3%81%B3%E3%81%AA%E3%83%BC" title="Map">📍</a></span></li><li class=" "><span class="tm">17:00</span><span class="main">세나가섬 이동 → 17:45 일몰<span class="e">To Senagajima → sunset 17:45</span></span><span> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E7%80%AC%E9%95%B7%E5%B3%B6%E3%82%A6%E3%83%9F%E3%82%AB%E3%82%B8%E3%83%86%E3%83%A9%E3%82%B9" title="Map">📍</a></span></li><li class="dinner "><span class="tm">18:00</span><span class="main"><span class="tag">저녁 Dinner</span>우미카지 테라스 · 키지무나 (아이 메뉴 · 20:30 주문 마감) · 실내석 추천<span class="e">Umikaji Terrace · Kijimuna (kids' menu · last order 20:30) · sit indoors</span></span><span> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%81%8D%E3%81%98%E3%82%80%E3%81%AA%E3%81%81%20%E7%80%AC%E9%95%B7%E5%B3%B6%E3%82%A6%E3%83%9F%E3%82%AB%E3%82%B8%E3%83%86%E3%83%A9%E3%82%B9%E5%BA%97" title="Map">📍</a></span></li><li class=" "><span class="tm">19:30</span><span class="main">숙소 복귀 · 20분<span class="e">Back to the apartment · 20 min</span></span><span></span></li></ul>
+      
+      <div class="opts"><div class="h">추천 옵션<span class="e">Options — add to the plan</span></div><div class="optgrid"><div class="opt "><div class="body"><div class="meta"><span class="kind ">식사·간식 · Food</span> · 12:45 <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%82%A4%E3%83%BC%E3%82%A2%E3%82%B9%E6%B2%96%E7%B8%84%E8%B1%8A%E5%B4%8E" title="Map">📍</a></div>이아스 오키나와 도요사키 푸드코트 — DMM 수족관과 같은 건물<span class="e">iias Okinawa Toyosaki food court — same building as DMM Aquarium</span></div><button class="add" data-id="o8">+ 추가<br>Add</button></div><div class="opt "><div class="body"><div class="meta"><span class="kind ">저녁 교체 · Swap dinner</span> · 18:00 <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E7%90%89%E7%90%83%E6%B8%A9%E6%B3%89%20%E7%80%AC%E9%95%B7%E5%B3%B6%E3%83%9B%E3%83%86%E3%83%AB" title="Map">📍</a></div>세나가섬 호텔 뷔페 — 실내라 따뜻하고 메뉴 다양 (예약 확인)<span class="e">Senagajima Hotel buffet — indoor, warm, wide choice (check booking)</span></div><button class="add" data-id="o9">+ 추가<br>Add</button></div></div></div>
+    </div><div class="card day">
+      <div class="dayhead"><div class="t"><div class="date">12/28 (월 Mon)</div>출국<span class="e">Fly back to Korea</span></div>
+      <span class="pill">🛏 김포<span class="e">Gimpo</span></span></div>
+      <ul class="tl"><li class=" "><span class="tm">7:30</span><span class="main">아침<span class="e">Breakfast</span></span><span></span></li><li class=" "><span class="tm">8:30</span><span class="main">체크아웃<span class="e">Check out</span></span><span></span></li><li class=" "><span class="tm">9:00</span><span class="main">렌터카 반납 → 셔틀로 공항<span class="e">Return cars → shuttle to the airport</span></span><span></span></li><li class=" "><span class="tm">11:35</span><span class="main">TW280 출발 → 인천 13:55<span class="e">TW280 departs → ICN 13:55</span></span><span></span></li></ul>
+      <div class="note"><b>!</b> 렌터카 반납 장소까지 15–20분 걸려서, 체크아웃을 원래 8:50보다 20분 당겼습니다.<span class="e">The car return office is 15–20 min away, so check-out moves 20 min earlier than 8:50.</span></div>
+      
+    </div></div>
+</section>
+
+<section id="dinner">
+  <h2>저녁 식사 — 동선 기준<span class="e">Dinners — planned along the route</span></h2>
+  <div class="dgrid" id="dinners"><div class="card dn"><div class="when">12/24 · 19:00</div><div class="name">마트 반찬·초밥·치킨으로 간단히<span class="e">Easy dinner from the supermarket deli (sushi, chicken)</span></div><div class="why">늦게 도착하는 날, 준비 없이 바로 먹고 아이들 일찍 재우기<span class="e">Late arrival — no cooking, kids to bed early</span></div></div><div class="card dn"><div class="when">12/25 · 17:00</div><div class="name">별장 크리스마스 BBQ (해 지기 전 숯 준비)<span class="e">Christmas BBQ at the villa (light the grill before dark)</span></div><div class="why">수족관·고우리섬 후 15:30 복귀 → 해 지기 전 준비<span class="e">Back by 15:30 after the aquarium & Kouri — set up before dark</span></div></div><div class="card dn"><div class="when">12/26 · 17:00</div><div class="name">잭스 스테이크하우스<span class="e">Jack's Steak House</span></div><div class="why">1953년 개업 노포 · 아이 의자·유아 식기 · 숙소 근처 · 현금만<span class="e">Since 1953 · kids' chairs & dishes · near the stay · cash only</span></div></div><div class="card dn"><div class="when">12/27 · 18:00</div><div class="name">우미카지 테라스<span class="e">Umikaji Terrace</span></div><div class="why">DMM·아울렛에서 10–15분 · 일몰 직후 · 아이 메뉴<span class="e">10–15 min from DMM & outlet · right after sunset · kids' menu</span></div></div></div>
+</section>
+
+<section id="info">
+  <h2>항공 · 숙소<span class="e">Flights &amp; Accommodation</span></h2>
+  <div class="two">
+    <div class="card">
+      <div class="lbl">가는 편 · Outbound · 12/24 (목 Thu)</div>
+      <div class="big">T'way TW281 · ICN 11:50 → OKA 14:25</div>
+      <div class="lbl" style="margin-top:12px">오는 편 · Return · 12/28 (월 Mon)</div>
+      <div class="big">T'way TW280 · OKA 11:35 → ICN 13:55</div>
+    </div>
+    <div class="card">
+      <div class="lbl">12/24–26 · 2박 · 2 nights</div>
+      <div class="big">Pool Villa Imadomari by Coldio Premium <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pool+Villa+Imadomari+Coldio+Premium">📍</a></div>
+      <div style="font-size:13px">나키진 이마도마리 3551 · 개인 수영장 · BBQ 장비 · 주차 2대 · 주변 상점 없음<span class="e">3551 Imadomari, Nakijin · private pool · BBQ set · parking ×2 · no shops nearby</span></div>
+      <div class="lbl" style="margin-top:12px">12/26–28 · 2박 · 2 nights</div>
+      <div class="big">As bld (Naha, Matsuyama) <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=那覇市松山1丁目12-14">📍</a></div>
+      <div style="font-size:13px">나하시 마쓰야마 1-12-14 · 방 4·욕실 2 · 셀프 체크인(도어락) · 국제거리 도보 10–15분<span class="e">1-12-14 Matsuyama, Naha · 4BR 2BA · self check-in (door code) · 10–15 min walk to Kokusai-dori</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="todo">
+  <h2>출발 전 할 일<span class="e">Before we go</span></h2>
+  <div class="card"><ul class="check" id="check"><li class=""><input type="checkbox" id="c0" ><label for="c0">운전자 면허 확인: 한국 면허 = 한국 발급 국제운전면허증 / 대만 면허 = 일본어 번역본 (렌터카 회사에도 확인)<span class="e">Driver documents: Korean licence → Korean-issued IDP / Taiwan licence → Japanese translation (confirm with the rental company)</span></label></li><li class=""><input type="checkbox" id="c1" ><label for="c1">As bld 집주인: 차 2대 주차 가능 여부<span class="e">Ask As bld host: parking for 2 cars?</span></label></li><li class=""><input type="checkbox" id="c2" ><label for="c2">Coldio: 수영장 온수 · 8명 숙박 · BBQ 장비 크기<span class="e">Ask Coldio: heated pool · 8 guests · BBQ set size</span></label></li><li class=""><input type="checkbox" id="c3" ><label for="c3">츄라우미 수족관 어른 6장 온라인 구매 (6세 미만 무료)<span class="e">Buy 6 adult Churaumi tickets online (under 6 free)</span></label></li><li class=""><input type="checkbox" id="c4" ><label for="c4">추천에서 고른 식당 예약 (모토부 목장 등)<span class="e">Book any restaurant picked from the options (e.g. Motobu Bokujo)</span></label></li><li class=""><input type="checkbox" id="c5" ><label for="c5">렌터카 차종 · 짐 공간 · 카시트 2개<span class="e">Rental cars: model · luggage space · 2 child seats</span></label></li><li class=""><input type="checkbox" id="c6" ><label for="c6">항공 8좌석 확인 · 1/5 홍콩 귀국편 예약<span class="e">Confirm 8 seats · book the 1/5 flight to Hong Kong</span></label></li><li class=""><input type="checkbox" id="c7" ><label for="c7">스키장 1박 2일 세부 일정 확인 (아버지)<span class="e">Confirm snow trip details with Grandpa</span></label></li></ul></div>
+  <h2 style="margin-top:20px">짐 챙기기<span class="e">Packing</span></h2>
+  <div class="card">
+    <ul class="pack">
+      <li>두꺼운 외투는 한국에 두고 <b>바람막이</b>만 (16–20°C, 바닷바람 강함 · 바다 수영 없음)<span class="e">Leave heavy coats in Korea — bring a <b>windbreaker</b> (16–20°C, strong sea wind, no sea swimming)</span></li>
+      <li>수영복 2벌: A = 12/23 웅진, B = 오키나와 별장 수영장 · 래시가드 · 아이 방수 기저귀<span class="e">Two swimsuits: A for Woongjin (12/23), B for the villa pool · rash guards · swim diapers</span></li>
+      <li><b>엔화 현금</b> 넉넉히 (잭스 스테이크하우스는 현금만)<span class="e">Plenty of <b>yen cash</b> (Jack's Steak House is cash only)</span></li>
+      <li>운전면허 + 국제운전면허증(또는 일본어 번역본) · 카시트 2개<span class="e">Driver's licence + International Driving Permit (or Japanese translation) · 2 child seats</span></li>
+      <li>스키장(12/21–22): 방수 장갑 여분 · 핫팩 · 두꺼운 양말 (스키복은 현장 대여)<span class="e">Snow trip (12/21–22): spare waterproof gloves · heat packs · thick socks (gear rentable on site)</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>2026.12 작성 · 시간은 아이 동반 기준 예상치이며 현지 사정에 따라 달라질 수 있습니다<span class="hint"> · 추천 선택은 이 기기에만 저장됩니다</span><span class="e">Prepared Dec 2026 · Times are estimates for travelling with small kids<span class="hint"> · Your picks are saved on this device only</span></span></footer>
+</div>
+
+<script>
+const bi = (k,e) => `${k}<span class="e">${e}</span>`;
+const M = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const mapA = q => q ? ` <a class="map" target="_blank" rel="noopener" href="${M(q)}" title="Map">📍</a>` : "";
+const mins = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+
+const OV = [
+  ["12/18–20","인천 도착 → 김포 가족 모임 · 일요일 교회","Arrive ICN → family time in Gimpo · church on Sunday","김포","Gimpo",0],
+  ["12/21–22","눈썰매·스키 1박 2일 (아버지 준비)","2-day snow trip, sledding & ski (arranged by Grandpa)","스키장","Ski resort",0],
+  ["12/23","웅진플레이도시 워터파크 (17:30 퇴장) → 짐 싸기","Woongjin Playdoci water park (leave 17:30) → pack","김포","Gimpo",0],
+  ["12/24","오키나와 도착 → 북부 별장","Arrive Okinawa → villa up north","나키진 별장","Nakijin villa",1],
+  ["12/25","츄라우미 수족관 → 고우리섬","Churaumi Aquarium → Kouri Island","나키진 별장","Nakijin villa",1],
+  ["12/26","아메리칸 빌리지 → 나하 · 국제거리","American Village → Naha · Kokusai-dori","나하","Naha",1],
+  ["12/27","시장 → DMM 수족관·아울렛 → 세나가섬 일몰","Market → DMM Aquarium & outlet → Senagajima sunset","나하","Naha",1],
+  ["12/28","오키나와 출발 → 인천 13:55","Fly out → ICN 13:55","김포","Gimpo",1],
+  ["12/29–30","휴식 · 찜질방 · 아울렛","Rest · jjimjilbang spa · outlet shopping","김포","Gimpo",0],
+  ["12/31–1/2","정해진 일정","Fixed plans","장소 미정","Venue TBC",0],
+  ["1/3–4","휴식 · 짐 정리","Rest · repack","김포","Gimpo",0],
+  ["1/5","홍콩 귀국 (항공편 예약 필요)","Fly back to Hong Kong (flight to be booked)","—","—",0]
+];
+
+/* steps: [time, ko, en, mapQuery, isDinner] */
+const DAYS = [
+ {id:"d24", d:"12/24", w:"목 Thu", t:["도착 → 북부 별장","Arrive → villa up north"], stay:["나키진 별장","Nakijin villa"], s:[
+   ["14:25","나하 공항 도착 (TW281)","Land at Naha (TW281)"],
+   ["15:30","렌터카 2대 인수","Pick up 2 rental cars"],
+   ["15:45","고속도로로 북쪽 이동 · 약 1시간 20분","Expressway north · about 1h 20m"],
+   ["17:15","나고에서 장보기 · 45분 (별장 주변 상점 없음)","Grocery stop in Nago · 45 min (no shops near the villa)","イオン名護店"],
+   ["18:30","별장 도착","Arrive at villa"],
+   ["19:00","마트 반찬·초밥·치킨으로 간단히 · 아이들 일찍 취침","Easy dinner from the supermarket deli (sushi, chicken) · kids to bed early",null,1]
+ ], note:["원래 계획은 16:30 도착이지만, 아이 동반 입국·렌터카 인수·장보기를 넣으면 18:30이 현실적입니다. 해가 진 뒤라 BBQ는 다음 날로 옮겼습니다.","The original plan said 16:30, but with kids, car pick-up and groceries 18:30 is realistic. It will be dark, so the BBQ moves to the next day."]},
+ {id:"d25", d:"12/25", w:"금 Fri", t:["츄라우미 수족관 → 고우리섬","Churaumi Aquarium → Kouri Island"], stay:["나키진 별장","Nakijin villa"], s:[
+   ["8:00","별장 출발","Leave the villa"],
+   ["8:30","츄라우미 수족관 개장 입장 · 핵심만 2.5시간 (구로시오의 바다 · 돌고래 쇼)","Churaumi Aquarium at opening · highlights in 2.5h (Kuroshio Sea tank · dolphin show)","沖縄美ら海水族館"],
+   ["11:00","점심: 근처 오키나와 소바","Lunch: Okinawa soba nearby","岸本食堂"],
+   ["12:30","고우리섬 · 다리 드라이브 · 티누 해변 하트 바위","Kouri Island · bridge drive · Tinu Beach heart rock","古宇利島"],
+   ["15:30","별장 복귀 · 아이 낮잠 · 수영장","Back to villa · kids' nap · pool"],
+   ["17:00","별장 크리스마스 BBQ (해 지기 전 숯 준비)","Christmas BBQ at the villa (light the grill before dark)",null,1]
+ ]},
+ {id:"d26", d:"12/26", w:"토 Sat", t:["아메리칸 빌리지 → 나하","American Village → Naha"], stay:["나하 As bld","Naha As bld"], s:[
+   ["10:00","체크아웃 → 고속도로로 남쪽 이동 · 약 1시간 30분","Check out → expressway south · about 1h 30m"],
+   ["11:30","아메리칸 빌리지 점심·산책","American Village · lunch & stroll","アメリカンビレッジ 北谷"],
+   ["14:30","나하로 출발","Head to Naha"],
+   ["15:30","As bld 체크인 (셀프·도어락)","Check in at As bld (self check-in, door code)"],
+   ["17:00","잭스 스테이크하우스 · 예약 불가 · 현금만 · 토요일이라 일찍","Jack's Steak House · no bookings · cash only · go early (Saturday)","ジャッキーステーキハウス 那覇",1],
+   ["19:00","국제거리 산책 → 숙소까지 도보 10–15분","Stroll Kokusai-dori → 10–15 min walk back","国際通り"]
+ ]},
+ {id:"d27", d:"12/27", w:"일 Sun", t:["시장 → 남부 → 세나가섬 일몰","Market → south → Senagajima sunset"], stay:["나하 As bld","Naha As bld"], s:[
+   ["9:30","국제거리 · 마키시 공설시장","Kokusai-dori · Makishi Public Market","第一牧志公設市場"],
+   ["11:30","점심: 시장 1층 해산물 구입 → 2층에서 조리","Lunch: buy seafood on 1F → cooked for you on 2F"],
+   ["12:30","남쪽 이동 · 25분","Drive south · 25 min"],
+   ["13:00","DMM 카리유시 수족관 (실내)","DMM Kariyushi Aquarium (indoor)","DMMかりゆし水族館"],
+   ["15:00","아시비나 아울렛 · 어른 쇼핑 / 조부모님·아이 휴식","Ashibinaa Outlet · adults shop, grandparents rest with the kids","沖縄アウトレットモール あしびなー"],
+   ["17:00","세나가섬 이동 → 17:45 일몰","To Senagajima → sunset 17:45","瀬長島ウミカジテラス"],
+   ["18:00","우미카지 테라스 · 키지무나 (아이 메뉴 · 20:30 주문 마감) · 실내석 추천","Umikaji Terrace · Kijimuna (kids' menu · last order 20:30) · sit indoors","きじむなぁ 瀬長島ウミカジテラス店",1],
+   ["19:30","숙소 복귀 · 20분","Back to the apartment · 20 min"]
+ ]},
+ {id:"d28", d:"12/28", w:"월 Mon", t:["출국","Fly back to Korea"], stay:["김포","Gimpo"], s:[
+   ["7:30","아침","Breakfast"],
+   ["8:30","체크아웃","Check out"],
+   ["9:00","렌터카 반납 → 셔틀로 공항","Return cars → shuttle to the airport"],
+   ["11:35","TW280 출발 → 인천 13:55","TW280 departs → ICN 13:55"]
+ ], note:["렌터카 반납 장소까지 15–20분 걸려서, 체크아웃을 원래 8:50보다 20분 당겼습니다.","The car return office is 15–20 min away, so check-out moves 20 min earlier than 8:50."]}
+];
+
+/* options: kind = spot | meal | dinner(swap) */
+const OPTS = [
+ {id:"o1", day:"d24", time:"19:00", kind:"dinner", k:"A&W 나고점 — 오키나와 대표 버거·루트비어 체인, 장보기 동선 위", e:"A&W Nago — Okinawa's classic burger & root beer chain, on the grocery route", q:"A&W 名護店"},
+ {id:"o2", day:"d25", time:"11:00", kind:"spot", k:"비세 후쿠기 가로수길 산책 (수족관에서 차로 5분)", e:"Bise Fukugi Tree Road walk (5 min drive from the aquarium)", q:"備瀬のフクギ並木"},
+ {id:"o3", day:"d25", time:"10:30", kind:"meal", k:"수족관 안 카페 오션블루 — 대형 수조 옆에서 간식", e:"Cafe Ocean Blue inside the aquarium — snacks beside the big tank", q:"美ら海水族館 カフェ オーシャンブルー"},
+ {id:"o4", day:"d25", time:"14:00", kind:"spot", k:"고우리 오션타워 — 실내 전망, 바람 피하기 좋음", e:"Kouri Ocean Tower — indoor views, out of the wind", q:"古宇利オーシャンタワー"},
+ {id:"o5", day:"d25", time:"17:30", kind:"dinner", k:"야키니쿠 모토부 목장 모토부점 — 모토부 와규, 5–10인 개별실 (예약 필수)", e:"Yakiniku Motobu Bokujo, Motobu — local wagyu, private rooms for 5–10 (booking required)", q:"焼肉もとぶ牧場 もとぶ店"},
+ {id:"o6", day:"d26", time:"13:30", kind:"meal", k:"블루씰 아이스크림 — 오키나와 대표 아이스크림", e:"Blue Seal Ice Cream — Okinawa's classic ice cream", q:"ブルーシール 北谷"},
+ {id:"o7", day:"d26", time:"17:30", kind:"dinner", k:"모토부 목장 국제거리점 — 현청 앞, 예약 가능, 숙소 도보권", e:"Motobu Bokujo Kokusai-dori (Kenchomae) — bookable, walking distance", q:"もとぶ牧場 国際通り店"},
+ {id:"o8", day:"d27", time:"12:45", kind:"meal", k:"이아스 오키나와 도요사키 푸드코트 — DMM 수족관과 같은 건물", e:"iias Okinawa Toyosaki food court — same building as DMM Aquarium", q:"イーアス沖縄豊崎"},
+ {id:"o9", day:"d27", time:"18:00", kind:"dinner", k:"세나가섬 호텔 뷔페 — 실내라 따뜻하고 메뉴 다양 (예약 확인)", e:"Senagajima Hotel buffet — indoor, warm, wide choice (check booking)", q:"琉球温泉 瀬長島ホテル"}
+];
+
+const KIND = {spot:["관광","Sight","s"], meal:["식사·간식","Food",""], dinner:["저녁 교체","Swap dinner",""]};
+
+const DINNER_WHY = {
+ d24:["늦게 도착하는 날, 준비 없이 바로 먹고 아이들 일찍 재우기","Late arrival — no cooking, kids to bed early"],
+ d25:["수족관·고우리섬 후 15:30 복귀 → 해 지기 전 준비","Back by 15:30 after the aquarium & Kouri — set up before dark"],
+ d26:["1953년 개업 노포 · 아이 의자·유아 식기 · 숙소 근처 · 현금만","Since 1953 · kids' chairs & dishes · near the stay · cash only"],
+ d27:["DMM·아울렛에서 10–15분 · 일몰 직후 · 아이 메뉴","10–15 min from DMM & outlet · right after sunset · kids' menu"]
+};
+
+const CHECK = [
+ ["운전자 면허 확인: 한국 면허 = 한국 발급 국제운전면허증 / 대만 면허 = 일본어 번역본 (렌터카 회사에도 확인)","Driver documents: Korean licence → Korean-issued IDP / Taiwan licence → Japanese translation (confirm with the rental company)"],
+ ["As bld 집주인: 차 2대 주차 가능 여부","Ask As bld host: parking for 2 cars?"],
+ ["Coldio: 수영장 온수 · 8명 숙박 · BBQ 장비 크기","Ask Coldio: heated pool · 8 guests · BBQ set size"],
+ ["츄라우미 수족관 어른 6장 온라인 구매 (6세 미만 무료)","Buy 6 adult Churaumi tickets online (under 6 free)"],
+ ["추천에서 고른 식당 예약 (모토부 목장 등)","Book any restaurant picked from the options (e.g. Motobu Bokujo)"],
+ ["렌터카 차종 · 짐 공간 · 카시트 2개","Rental cars: model · luggage space · 2 child seats"],
+ ["항공 8좌석 확인 · 1/5 홍콩 귀국편 예약","Confirm 8 seats · book the 1/5 flight to Hong Kong"],
+ ["스키장 1박 2일 세부 일정 확인 (아버지)","Confirm snow trip details with Grandpa"]
+];
+
+/* storage (per device) */
+const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
+let picks = {}; try{ picks = JSON.parse(store.get("trip26_picks")||"{}") }catch(e){}
+let done = {};  try{ done  = JSON.parse(store.get("trip26_check")||"{}") }catch(e){}
+const save = () => store.set("trip26_picks", JSON.stringify(picks));
+
+function swapFor(dayId){ return OPTS.find(o => o.day===dayId && o.kind==="dinner" && picks[o.id]); }
+
+function toggle(id){
+  const o = OPTS.find(x=>x.id===id);
+  const on = !picks[id];
+  if (on && o.kind==="dinner") OPTS.filter(x=>x.day===o.day && x.kind==="dinner").forEach(x=>delete picks[x.id]);
+  if (on) picks[id]=true; else delete picks[id];
+  save(); render();
+}
+
+function render(){
+  document.getElementById("ov").innerHTML = OV.map(r =>
+    `<tr class="${r[5]?'hl':''}"><td class="d">${r[0]}</td><td>${bi(r[1],r[2])}</td><td class="s">${bi(r[3],r[4])}</td></tr>`).join("");
+
+  document.getElementById("days").innerHTML = DAYS.map(d => {
+    const swap = swapFor(d.id);
+    const rows = d.s.map(s => ({t:s[0], html:(()=>{
+      const isD = !!s[4], rep = isD && swap;
+      return `<li class="${isD?'dinner':''} ${rep?'replaced':''}"><span class="tm">${s[0]}</span><span class="main">${isD?'<span class="tag">저녁 Dinner</span>':''}${bi(s[1],s[2])}</span><span>${mapA(s[3])}</span></li>`;
+    })()}));
+    OPTS.filter(o=>o.day===d.id && picks[o.id]).forEach(o => rows.push({t:o.time, html:
+      `<li class="added"><span class="tm">${o.time}</span><span class="main"><span class="tag g">${o.kind==="dinner"?"저녁 변경 New dinner":"추가 Added"}</span>${bi(o.k,o.e)}</span><span>${mapA(o.q)}<button class="x" title="Remove" data-id="${o.id}">✕</button></span></li>`}));
+    rows.sort((a,b)=>mins(a.t)-mins(b.t));
+    const opts = OPTS.filter(o=>o.day===d.id);
+    return `<div class="card day">
+      <div class="dayhead"><div class="t"><div class="date">${d.d} (${d.w})</div>${bi(d.t[0],d.t[1])}</div>
+      <span class="pill">🛏 ${bi(d.stay[0],d.stay[1])}</span></div>
+      <ul class="tl">${rows.map(r=>r.html).join("")}</ul>
+      ${d.note?`<div class="note"><b>!</b> ${bi(d.note[0],d.note[1])}</div>`:""}
+      ${opts.length?`<div class="opts"><div class="h">추천 옵션<span class="e">Options — add to the plan</span></div><div class="optgrid">${opts.map(o=>{
+        const kd = KIND[o.kind];
+        return `<div class="opt ${picks[o.id]?'on':''}"><div class="body"><div class="meta"><span class="kind ${kd[2]}">${kd[0]} · ${kd[1]}</span> · ${o.time}${mapA(o.q)}</div>${bi(o.k,o.e)}</div><button class="add" data-id="${o.id}">${picks[o.id]?'✓ 선택됨<br>Added':'+ 추가<br>Add'}</button></div>`;
+      }).join("")}</div></div>`:""}
+    </div>`;
+  }).join("");
+
+  document.getElementById("dinners").innerHTML = DAYS.filter(d=>DINNER_WHY[d.id]).map(d => {
+    const base = d.s.find(s=>s[4]); const sw = swapFor(d.id);
+    const name = sw ? bi(sw.k.split(" — ")[0], sw.e.split(" — ")[0]) : bi(base[1].split(" · ")[0], base[2].split(" · ")[0]);
+    const why = sw ? bi(sw.k.split(" — ")[1]||"", sw.e.split(" — ")[1]||"") : bi(DINNER_WHY[d.id][0], DINNER_WHY[d.id][1]);
+    return `<div class="card dn"><div class="when">${d.d} · ${sw?sw.time:base[0]}${sw?'<span class="chg">변경 Changed</span>':''}</div><div class="name">${name}</div><div class="why">${why}</div></div>`;
+  }).join("");
+
+  const n = Object.keys(picks).length;
+  document.getElementById("selcount").innerHTML = n ? `✓ 추천 ${n}건 일정에 추가됨 · ${n} option(s) added` : `추천 옵션을 골라 일정에 넣을 수 있습니다 · Pick options to add them to the plan`;
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]"); if (b) toggle(b.dataset.id);
+});
+document.getElementById("reset").onclick = () => { picks = {}; save(); render(); };
+
+const ul = document.getElementById("check");
+ul.innerHTML = CHECK.map((c,i)=>`<li class="${done[i]?'done':''}"><input type="checkbox" id="c${i}" ${done[i]?'checked':''}><label for="c${i}">${bi(c[0],c[1])}</label></li>`).join("");
+ul.addEventListener("change", e => { const i = e.target.id.slice(1); done[i] = e.target.checked; e.target.parentElement.classList.toggle("done", e.target.checked); store.set("trip26_check", JSON.stringify(done)); });
+
+render();
+</script>
+</body>
+</html>
